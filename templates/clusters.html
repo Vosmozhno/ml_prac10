@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card mb-4">
+    <h3 class="mb-3">Семантические кластеры отзывов</h3>
+    <div id="scatterChart" style="height: 600px;"></div>
+</div>
+
+<div class="row g-4">
+    {% for cluster in clusters_info %}
+    <div class="col-md-4">
+        <div class="glass-card h-100">
+            <h5>Кластер {{ cluster.label }}</h5>
+            <p><strong>Размер:</strong> {{ cluster.size }} отзывов | <strong>Позитив:</strong> {{
+                (cluster.positive_ratio * 100)|round }}%</p>
+            <p><strong>Топ слова:</strong>
+                {% for word, count in cluster.top_words %}<span class="badge bg-secondary me-1">{{ word }}</span>{%
+                endfor %}
+            </p>
+            <div class="accordion" id="acc{{ cluster.label }}">
+                <div class="accordion-item bg-dark text-white border-secondary">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-dark text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#c{{ cluster.label }}">
+                            Примеры отзывов
+                        </button>
+                    </h2>
+                    <div id="c{{ cluster.label }}" class="accordion-collapse collapse"
+                        data-bs-parent="#acc{{ cluster.label }}">
+                        <div class="accordion-body" style="font-size: 0.85rem;">
+                            {% for ex in cluster.examples %}
+                            <p class="border-bottom border-secondary pb-2 mb-2">{{ ex }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+    var scatterData = {{ scatter_graph | safe }};
+    Plotly.newPlot('scatterChart', scatterData.data, scatterData.layout);
+</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="glass-card">
+    <h3 class="text-danger mb-3">Системные логи (Последние 50)</h3>
+    <div class="bg-black p-3 rounded text-success"
+        style="font-family: monospace; font-size: 14px; max-height: 700px; overflow-y: auto;">
+        {% for line in logs %}{{ line }}<br>{% endfor %}
+    </div>
+</div>{% endblock %}

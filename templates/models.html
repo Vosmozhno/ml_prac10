@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card mb-4">
+    <h2>🏆 Лучшая модель: <span class="text-success">{{ best }}</span></h2>
+    <div id="rocChart" class="mt-4" style="height: 500px;"></div>
+</div>
+
+<div class="row">
+    <div class="col-12 glass-card mb-4">
+        <h4>Метрики ДО подбора гиперпараметров</h4>
+        <div class="table-responsive">{{ before | safe }}</div>
+    </div>
+    <div class="col-12 glass-card">
+        <h4>Метрики ПОСЛЕ GridSearchCV</h4>
+        <div class="table-responsive">{{ after | safe }}</div>
+    </div>
+</div>
+<script>
+    var rocData = {{ roc_graph | safe }};
+    Plotly.newPlot('rocChart', rocData.data, rocData.layout);
+</script>
+{% endblock %}

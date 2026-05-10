@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h4 class="mb-3">Оставить отзыв</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label>Товар</label>
+                    <select name="product" class="form-select bg-dark text-white">
+                        {% for p in products %}<option value="{{ p }}">{{ p }}</option>{% endblock %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Оценка (1-5)</label>
+                    <input type="number" name="rating" min="1" max="5" class="form-control bg-dark text-white" required>
+                </div>
+                <div class="mb-3">
+                    <label>Текст отзыва</label>
+                    <textarea name="text" class="form-control bg-dark text-white" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Анализировать и отправить</button>
+            </form>
+
+            {% if prediction %}
+            <div class="mt-4 alert {% if prediction == 'позитивный' %}alert-success{% else %}alert-danger{% endif %}">
+                <h5>Нейросеть решила: это <b>{{ prediction }}</b> отзыв!</h5>
+                <small>Уверенность: {{ (confidence * 100)|round(1) }}%</small>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card h-100">
+            <h4 class="mb-3">🔥 Специально для вас</h4>
+            <p class="text-muted">На основе ваших предпочтений (User-Based CF)</p>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for rec in recs %}
+                <li
+                    class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center">
+                    <span>{{ rec.product_name }}</span>
+                    <span class="badge bg-warning text-dark rounded-pill">★ {{ rec.predicted_rating }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-12 mt-4">
+        <div class="glass-card" id="ratingChart"></div>
+    </div>
+</div>
+
+<script>
+    var ratingData = {{ graph_rating | safe }};
+    Plotly.newPlot('ratingChart', ratingData.data, ratingData.layout);
+</script>
+{% endblock %}

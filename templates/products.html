@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card">
+    <h3 class="mb-4">Статистика по товарам (Топ-50)</h3>
+    <div class="table-responsive">
+        {{ tables[0] | safe }}
+    </div>
+</div>
+{% endblock %}
